@@ -116,7 +116,6 @@ def run_agent(question: str):
         )
     )
 
-    # Working memory = System prompt + recent short-term memory + current question
     messages = [system_msg] + short_term_memory[-6:] + [HumanMessage(content=question)]
 
     response = llm_with_tools.invoke(messages)
