@@ -31,3 +31,47 @@ Lab-05-RAG-Assistant/
 ├── app.py                  # Streamlit chat UI with multi-PDF sidebar upload
 ├── requirements.txt        # Frozen Python 3.12 dependencies
 └── README.md
+
+---
+
+## Setup & Usage
+
+### 1. Environment & Models
+```powershell
+py -3.12 -m venv rag_env
+.\rag_env\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+ollama pull llama3.2:3b
+ollama pull qwen3-embedding:0.6b
+```
+
+### 2. Ingest Documents
+Place PDF files inside `data/` and run:
+```powershell
+python ingest.py
+```
+*Result:* Loaded `data/Week 1.pdf` (38 pages) and stored **36 chunks** in `chroma_db/`.
+
+### 3. Run CLI Pipeline
+```powershell
+python rag_pipeline.py
+```
+
+### 4. Launch Streamlit Web App
+```powershell
+streamlit run app.py
+```
+The sidebar also supports uploading additional PDFs on the fly and appending them directly to the ChromaDB knowledge base.
+
+---
+
+## Verification & Results
+
+### CLI Retrieval & Anti-Hallucination Check
+Verified accurate answers on in-context technical questions (e.g., *Stemming vs. Lemmatization*, *Limitations of Bag of Words*) and confirmed the guardrail refuses to hallucinate when a query is not matched in the retrieved chunks.
+
+![CLI Output](screenshots/cli_output.png)
+
+### Streamlit Web Interface
+![Streamlit App](screenshots/streamlit_app.png)
