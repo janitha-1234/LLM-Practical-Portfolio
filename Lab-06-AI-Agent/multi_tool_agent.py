@@ -11,7 +11,6 @@ from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 
 
-# 1. Calculator Tool
 @tool
 def open_calculator(expression: str) -> str:
     """Opens Windows Calculator and calculates a mathematical expression (e.g., '25*4')."""
@@ -31,7 +30,6 @@ def open_calculator(expression: str) -> str:
     return f"Entered {clean_expr} into Windows Calculator."
 
 
-# 2. Date and Time Tool
 @tool
 def get_current_datetime() -> str:
     """Retrieves the current date and time."""
@@ -39,7 +37,6 @@ def get_current_datetime() -> str:
     return now.strftime("%A, %B %d, %Y - %I:%M:%S %p")
 
 
-# 3. Notepad Tool
 @tool
 def open_notepad_and_write(text: str) -> str:
     """Opens Windows Notepad and types the provided text into it."""
@@ -57,7 +54,6 @@ def open_notepad_and_write(text: str) -> str:
     return f"Opened Notepad and wrote: '{text}'"
 
 
-# 4. File Search Tool
 @tool
 def search_files(directory: str, keyword_or_extension: str) -> str:
     """Searches for files matching a name or extension (e.g., '.pdf') in a directory."""
@@ -77,7 +73,6 @@ def search_files(directory: str, keyword_or_extension: str) -> str:
     return "Found files:\n" + "\n".join(matches[:20])
 
 
-# 5. File Creation Tool
 @tool
 def create_text_file(directory: str, filename: str, content: str) -> str:
     """Creates a text file with the given filename and content inside the specified directory."""
@@ -88,7 +83,6 @@ def create_text_file(directory: str, filename: str, content: str) -> str:
     return f"Successfully created '{filepath}' with content: '{content}'"
 
 
-# 6. System Information Tool
 @tool
 def get_system_info() -> str:
     """Retrieves operating system, processor, and memory (RAM) specifications."""
@@ -101,7 +95,6 @@ def get_system_info() -> str:
     )
 
 
-# Bind all 6 tools to Llama 3.2
 llm = ChatOllama(model="llama3.2:3b", temperature=0)
 tools = [
     open_calculator,
