@@ -24,7 +24,6 @@ def get_resources():
 
 vector_store, llm = get_resources()
 
-# Sidebar: Upload additional PDFs on the fly
 with st.sidebar:
     st.header("📄 Upload University PDFs")
     uploaded_files = st.file_uploader(
