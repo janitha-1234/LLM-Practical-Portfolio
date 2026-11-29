@@ -7,7 +7,6 @@ from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 
 
-# 1. Define the Calculator Tool
 @tool
 def open_calculator(expression: str) -> str:
     """Opens Windows Calculator and enters a mathematical expression to calculate it.
@@ -17,7 +16,6 @@ def open_calculator(expression: str) -> str:
     subprocess.Popen("calc.exe")
     time.sleep(1.5)
 
-    # Focus the Calculator window if found
     windows = gw.getWindowsWithTitle("Calculator")
     if windows:
         try:
@@ -26,7 +24,6 @@ def open_calculator(expression: str) -> str:
         except Exception:
             pass
 
-    # Clean expression and type it into Calculator
     clean_expr = expression.replace(" ", "").replace("x", "*").replace("X", "*")
     pyautogui.write(clean_expr, interval=0.1)
     pyautogui.press("enter")
@@ -35,14 +32,12 @@ def open_calculator(expression: str) -> str:
     return f"Entered {clean_expr} into Windows Calculator."
 
 
-# 2. Initialize LLM and bind tool
 llm = ChatOllama(model="llama3.2:3b", temperature=0)
 tools = [open_calculator]
 llm_with_tools = llm.bind_tools(tools)
 tool_map = {t.name: t for t in tools}
 
 
-# 3. Agent Execution Loop
 def run_agent(question: str):
     messages = [
         SystemMessage(
