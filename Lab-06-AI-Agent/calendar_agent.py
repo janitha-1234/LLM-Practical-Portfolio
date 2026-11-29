@@ -9,7 +9,7 @@ from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 
 SCOPES = ["https://www.googleapis.com/auth/calendar"]
-SL_TZ = timezone(timedelta(hours=5, minutes=30))  # Asia/Colombo (+05:30)
+SL_TZ = timezone(timedelta(hours=5, minutes=30)) 
 
 
 def get_calendar_service():
